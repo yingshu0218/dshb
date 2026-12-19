@@ -1,0 +1,13 @@
+{
+  "name": "ecom-image-suite-mcp",
+  "version": "1.0.0",
+  "description": "电商成图套件：MCP 服务器 + 本地 HTTP 后端 + CLI（与画布 V3.3 三端同源）",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs",
+    "backend": "node backend.mjs"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.80"
+  }
+}
