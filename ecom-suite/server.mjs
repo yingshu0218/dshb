@@ -82,14 +82,14 @@ async function callTool(name, args) {
     const P = core.PLATFORMS[args.platform || "tb"];
     if (!P) throw new Error("unknown platform: " + args.platform);
     const img = await core.loadImageAny(args.image_path);
-    const suite = core.buildSuite(img, args, P, args.template || "main");
+    const suite = await core.buildSuite(img, args, P, args.template || "main");
     const files = [];
     for (const m of suite.mains) {
-      const f = path.join(outDir, `${P.name}-主图-${m.n.replace(/[· ]/g, "")}-${m.c.width}x${m.c.height}.png`);
+      const f = path.join(outDir, core.safeName(`${P.name}-主图-${m.n.replace(/[· ]/g, "")}-${m.c.width}x${m.c.height}.png`));
       files.push(core.savePNG(m.c, f));
     }
     for (const d of suite.details) {
-      const f = path.join(outDir, `${P.name}-详情-${d.n}-${d.c.width}x${d.c.height}.png`);
+      const f = path.join(outDir, core.safeName(`${P.name}-详情-${d.n}-${d.c.width}x${d.c.height}.png`));
       files.push(core.savePNG(d.c, f));
     }
     return {

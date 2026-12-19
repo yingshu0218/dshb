@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:,">
 <title>电商智能体工作台 · 主图/详情图生成 V0.1</title>
 <style>
 :root{
@@ -158,6 +159,7 @@ body{
 .btn-primary:disabled{background:#3A424C;color:#79828E;cursor:not-allowed}
 .status{font-size:11.5px;color:#8B95A1;min-height:17px;text-align:center}
 .status.ok{color:#5EC08B}
+.status.warn{color:#FFB45A}
 .status.err{color:#FF7A59}
 .engine-note{font-size:10.5px;color:#6E7883;text-align:center;line-height:1.6}
 
@@ -391,6 +393,56 @@ body{
 #batchReport .ok{color:#5EC08B}#batchReport .bad{color:#FF7A59}
 .node.demo-glow{box-shadow:0 0 0 3px #FF7A45,0 0 28px rgba(255,122,69,.6);z-index:6}
 #demoTip{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#FF7A45;color:#FFF;font-size:13px;font-weight:700;padding:8px 18px;border-radius:99px;z-index:60;box-shadow:0 4px 14px rgba(0,0,0,.4);white-space:nowrap}
+#shotChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#shotChoices label{display:flex;align-items:center;gap:5px;font-size:11px;color:#dde4ed;background:#252e39;padding:7px;border-radius:6px;cursor:pointer}
+#shotChoices input{width:auto;accent-color:var(--orange)}
+#shotChoices label:has(input:not(:checked)){background:#161b21;color:#98a3b2}
+#refOptions{display:grid;gap:9px}
+#shotCost{color:#ffac84;font-size:11.5px;line-height:1.5}
+#refExtras{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+#refExtras button{font-size:11px;color:#485466;border:1px solid #dfdfdf;border-radius:7px;padding:4px;cursor:pointer;background:white}
+#refExtras img{width:46px;height:46px;object-fit:contain;vertical-align:middle}
+#refOptions textarea{background:#11161c;border:1px solid #384351;border-radius:7px;color:white;padding:8px;font:12px/1.55 var(--font);resize:vertical;width:100%}
+.hero .cta-row{flex-wrap:wrap}
+#suitePreview{position:fixed;inset:0;z-index:55;overflow:auto;background:#101317;color:#f2f4f7;--hero:min(39vw,calc(80dvh - 140px),610px)}
+#shotGroups{display:flex;justify-content:space-between}
+#shotGroups button{background:transparent;border:0;color:#ffab7f;font:12px var(--font);cursor:pointer}
+.suite-toolbar,.suite-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.suite-toolbar{padding:16px 4vw;background:#161a20;border-bottom:1px solid #2b3038;flex-wrap:wrap}
+.suite-toolbar h2{font-size:17px;letter-spacing:.5px;flex:1}
+.suite-toolbar button{padding:10px 16px;font-size:13px;border-radius:9px}
+.suite-grid{margin:0 auto;max-width:1480px;padding:clamp(16px,3vh,48px) 3vw;display:grid;grid-template-columns:minmax(180px,230px) var(--hero) calc(var(--hero)*.706);justify-content:center;align-items:start;gap:clamp(18px,2.75vw,54px)}
+.suite-heading{height:35px;margin-bottom:10px;font-size:15px}
+.suite-heading span{color:#a2acb9;font:12px var(--font)}
+.suite-grid img{width:100%;display:block;border-radius:10px;cursor:zoom-in}
+.suite-grid button{border:none;background:none;font-family:inherit;cursor:pointer}
+#suiteSource{max-width:165px;aspect-ratio:1;object-fit:contain;background:white}
+#suiteProduct{font-size:23px;line-height:1.4;margin:20px 0 6px;text-wrap:balance}
+#suiteSpecs{color:#ff955b;font-size:14px}
+#suitePoints{white-space:pre-line;font-size:14px;color:#c1c7d0;line-height:2.1;margin-top:22px;padding:18px 0;border-top:1px solid #303841}
+#suiteAttribution{color:#98a2af;font-size:12px;text-underline-offset:4px}
+#suiteMain{aspect-ratio:1;object-fit:contain;background:#1c2128}
+#suiteThumbs{display:flex;gap:10px;margin-top:14px;overflow:auto;padding:3px}
+#suiteThumbs button{flex:0 0 calc((100% - 40px)/5);min-width:0;border-radius:7px;overflow:hidden;opacity:.72}
+#suiteThumbs button[aria-pressed=true]{opacity:1;outline:2px solid #ff6a24;outline-offset:1px}
+#suiteThumbs img{border-radius:0;cursor:pointer;aspect-ratio:1;object-fit:cover}
+#suiteDetails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#suiteDetails img{border-radius:7px}
+@media(max-width:960px),(max-height:615px){
+  #suitePreview{--hero:50vw}
+  .suite-grid{grid-template-columns:var(--hero) minmax(0,1fr);gap:20px}
+  #suiteIntro{grid-column:1/-1;display:grid;grid-template-columns:94px 1fr;column-gap:18px;align-items:center}
+  #suiteIntro .suite-heading,#suitePoints{display:none}
+  #suiteSource{grid-row:1/5}
+  #suiteProduct{margin:0;font-size:19px}
+}
+@media(max-width:640px){
+  .suite-grid{display:flex;flex-direction:column;padding:20px}
+  .suite-grid>div{width:100%}
+  .suite-toolbar h2{display:none}
+  .suite-toolbar{gap:4px;padding:12px}
+  .suite-toolbar button{font-size:12px;padding:8px}
+}
 </style>
 </head>
 <body>
@@ -404,9 +456,10 @@ body{
   <section class="hero">
     <div class="eyebrow">工作流 · 无限画布 · 平台规格成图</div>
     <h2>把你的电商工作流，<br>铺在<em>一张画布</em>上。</h2>
-    <p class="lead">左侧挑一个能力模板，进入画布开始创作——主图、详情页、大促素材，产出即国内主流电商平台规格。模型由后台统一接入，前端随时切换。</p>
+    <p class="lead">上传商品参考图，选择需要的主图和详情页。用 AI 提炼卖点、设计场景，生成适配电商平台的商品图。</p>
     <div class="cta-row">
       <button class="btn-hero" id="btnStart">开始创作 →</button>
+      <button class="btn-ghost" id="showChips" hidden>查看薯片案例</button>
       <button class="btn-ghost" id="btnCaps">查看能力</button>
     </div>
     <svg class="net" viewBox="0 0 460 320" aria-hidden="true">
@@ -432,8 +485,8 @@ body{
       <div class="cap-card">
         <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m5 19 5.5-6 4 4.5L17 15l4 4"/></svg></div><span class="tag on">已上线</span></div>
         <h4>主图 / 详情图</h4>
-        <p>产品图 + 卖点文案 → 主图三版式、详情页全套。淘宝 / 天猫、京东、拼多多、抖音商城规格任选，输出即平台尺寸 PNG。</p>
-        <button class="cap-go" data-tpl="main">开始创作</button>
+        <p>用同款商品的正面、侧面和细节照片生成主图、场景图和竖版详情。支持按张选择、打包下载和长图拼接。</p>
+        <button class="cap-go" data-tpl="reference">制作商品套图</button>
       </div>
       <div class="cap-card">
         <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3M5.6 5.6l2.1 2.1m8.6 8.6 2.1 2.1m0-12.8-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.4"/></svg></div><span class="tag on">已上线</span></div>
@@ -441,20 +494,21 @@ body{
         <p>红金 / 紫金两套大促氛围：价格标签、满减信息、大促头图与优惠一览页，双 11 / 618 一键成套。</p>
         <button class="cap-go" data-tpl="promo">开始创作</button>
       </div>
-      <div class="cap-card soon">
-        <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M12 19l7-7-3-3-7 7v3h3zM16 6l2-2 3 3-2 2"/><path d="M5 21h4"/></svg></div><span class="tag soon">即将上线</span></div>
-        <h4>AI 生图</h4>
-        <p>场景图、模特图、白底重绘。接入后作为节点挂入画布，与模板引擎并联输出。</p>
+      <div class="cap-card">
+        <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M12 19l7-7-3-3-7 7v3h3zM16 6l2-2 3 3-2 2"/><path d="M5 21h4"/></svg></div><span class="tag soon" id="homeImageStatus">待配置</span></div>
+        <h4>AI 场景海报</h4>
+        <p id="homeImageNote">用商品图生成文案和场景背景，保留原商品主体，单独排版中文标题和卖点。</p>
+        <button class="cap-go" data-tpl="poster">制作场景海报</button>
       </div>
       <div class="cap-card soon">
         <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2.5"/><path d="m16 10 5-3v10l-5-3z"/></svg></div><span class="tag soon">即将上线</span></div>
         <h4>AI 生视频</h4>
         <p>主图视频、产品短片、口播切片——画布上的第二条生产流水线。</p>
       </div>
-      <div class="cap-card soon">
-        <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg></div><span class="tag soon">接口预留</span></div>
+      <div class="cap-card">
+        <div class="cc-top"><div class="cc-ic"><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg></div><span class="tag soon" id="homeModelStatus">待配置</span></div>
         <h4>模型接入</h4>
-        <p>后台统一接 API、统一鉴权与计费转发；创作时在引擎节点按模型自由切换。点击「模型接入」可预配置端点。</p>
+        <p id="homeModelNote">后端统一管理对话和生图模型。可在管理员入口检查连接状态。</p>
       </div>
     </div>
   </section>
@@ -482,7 +536,7 @@ body{
       <div class="prompt-card">
         <div class="nbody" style="padding:0;background:none">
           <div class="field" style="margin-bottom:10px"><label>生成 API 地址</label><input id="cfgUrl" placeholder="https://你的后端/ecom/generate"></div>
-          <div class="field" style="margin-bottom:10px"><label>API Key <small>选填</small></label><input id="cfgKey" type="password" placeholder="sk-…"></div>
+          <div class="field" style="margin-bottom:10px"><label>后端访问令牌 <small>选填 · 百炼密钥只填在后端 .env.local</small></label><input id="cfgKey" type="password" placeholder="BACKEND_KEY"></div>
           <div class="field" style="margin-bottom:10px"><label>Agent 端点前缀 </label><input id="cfgChat" placeholder="https://你的后端/agent"></div>
           <div class="field" style="margin-bottom:10px"><label>生图 API 地址 · OpenAI images 兼容 <small>选填，AI 只出画面禁文字；支持填 base 或完整端点</small></label><input id="cfgImg" placeholder="https://…/v1 或 …/v1/images/generations"></div>
           <div class="field" style="margin-bottom:10px"><label>生图模型名 <small>OpenAI images 兼容 · 默认 gpt-image-1</small></label><input id="cfgImgModel" placeholder="gpt-image-1"></div>
@@ -520,7 +574,10 @@ body{
   <span class="ver">工作流 V1.0</span>
   <div class="tpl-chip"><span>功能模板</span>
     <select id="tplSelect">
+      <option value="reference">参考图成套</option>
       <option value="main">主图 / 详情图</option>
+      <option value="poster">场景海报</option>
+      <option value="split">左右卖点</option>
       <option value="promo">大促模板</option>
     </select>
   </div>
@@ -529,7 +586,7 @@ body{
   <button class="tb-back" id="btnAddAgent">＋ Agent 节点</button>
   <div class="privacy">
     <svg viewBox="0 0 24 24"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3zm-1.2 13.6-3-3 1.4-1.4 1.6 1.6 3.8-3.8 1.4 1.4-5.2 5.2z"/></svg>
-    本地运行 · 产品图不会上传到任何服务器
+    <span id="engineLocation">浏览器本地合成</span>
   </div>
 </header>
 
@@ -548,9 +605,11 @@ body{
         </div>
         <input type="file" id="fileInput" accept="image/*" multiple hidden>
         <div class="thumb-strip" id="thumbStrip" hidden></div>
+        <div id="refExtras" hidden></div>
+        <input type="file" id="extraInput" accept="image/png,image/jpeg,image/webp" hidden multiple>
         <div id="lockPanel" hidden>
           <div class="lock-preview" id="lockPreview"></div>
-          <div class="lock-row" style="margin-top:9px">
+          <div class="lock-row" id="lockControls" style="margin-top:9px">
             <label class="tol">容差 <input type="range" id="tolRange" min="20" max="140" value="60"></label>
             <button class="lock-btn" id="btnLock">锁定主体</button>
           </div>
@@ -617,7 +676,7 @@ body{
 
     <!-- 节点 3 · 平台与规格 -->
     <div class="node" id="nd-platform" style="left:460px;top:140px;width:300px">
-      <div class="nhead"><span class="nidx">3</span><div><h3>平台与规格</h3><p>选择目标电商平台</p></div></div>
+      <div class="nhead"><span class="nidx">2</span><div><h3>平台与规格</h3><p>选择目标电商平台</p></div></div>
       <div class="nbody">
         <div class="plat-grid" id="platGrid">
           <div class="plat active" data-p="tb"><b>淘宝 / 天猫</b><span>主图 800×800</span></div>
@@ -635,7 +694,7 @@ body{
 
     <!-- Agent · 文案 -->
     <div class="node dark" id="nd-copyagent" style="left:1140px;top:960px;width:340px">
-      <div class="nhead"><span class="nidx">AI</span><div><h3>文案 Agent</h3><p>人群 / 场景结构化话术 · 规则式起步</p></div></div>
+      <div class="nhead"><span class="nidx">AI</span><div><h3>文案 Agent</h3><p id="copyModel">按商品、人群和场景撰写文案</p></div></div>
       <div class="nbody">
         <div class="seg-toggle" id="copyAgentSeg"><button data-s="off" class="active">停用</button><button data-s="on">启用</button></div>
         <div class="agent-trace" id="copyAgentTrace">未运行</div>
@@ -653,7 +712,7 @@ body{
 
     <!-- 节点 4 · 生成引擎 -->
     <div class="node dark" id="nd-engine" style="left:1480px;top:140px;width:340px">
-      <div class="nhead"><span class="nidx">5</span><div><h3>生成引擎 · 主图 / 详情图</h3><p>本地模板合成 · 输出即平台规格</p></div></div>
+      <div class="nhead"><span class="nidx">5</span><div><h3>生成引擎 · 主图 / 详情图</h3><p>按平台规格合成并输出</p></div></div>
       <div class="nbody">
         <div class="field">
           <label>工作模式</label>
@@ -663,21 +722,29 @@ body{
           </div>
         </div>
         <div class="field">
-          <label>生成模型</label>
+          <label>生成引擎</label>
           <select id="modelSelect">
             <option value="local">本地版式合成 · 离线可用</option>
+            <option value="backend">后端合成 · 使用服务配置</option>
             <option value="seedream">Seedream（字节跳动）</option>
             <option value="gpt-image">GPT Image（OpenAI）</option>
             <option value="wanxiang">通义万相（阿里云）</option>
             <option value="custom">自定义模型端点</option>
           </select>
         </div>
+        <div id="refOptions" hidden>
+          <textarea id="refStyle" aria-label="视觉风格" rows="2" maxlength="320" placeholder="视觉风格选填，如阳光、自然光、红黄撞色"></textarea>
+          <div id="shotGroups"><button data-kind="all">全选</button><button data-kind="main">只选主图</button><button data-kind="detail">只选详情</button><button data-kind="none">清空勾选</button></div>
+          <div id="shotChoices"></div>
+          <div id="shotCost"></div>
+        </div>
         <ul class="outlist" id="engineList">
-          <li>主图 3 张：白底极简 / 渐变海报 / 左右卖点，三版式任选</li>
+          <li>三种主图版式，按平台追加白底图和竖版图</li>
           <li>详情页全套：头图 1 张 + 每个卖点 1 张分页</li>
           <li>尺寸自动匹配所选平台，PNG 原图下载</li>
         </ul>
         <button class="btn-primary" id="btnGen">开 始 生 成</button>
+        <button class="linklike dark" id="stopShots" hidden>完成本张后停止</button>
         <button class="linklike dark" id="btnAutoPilot" style="align-self:center">⚡ 一键全自动（AI 文案 → 合成 → 质检）</button>
         <div class="agent-trace" id="batchReport" hidden></div>
         <div class="status" id="genStatus">等待素材与文案…</div>
@@ -695,8 +762,13 @@ body{
           生成结果将出现在这里<br>先按 1-5 号节点完成准备
         </div>
         <div id="galleryWrap" hidden>
+          <button class="stitch-btn" id="previewSuite" style="margin-bottom:10px">整套预览</button>
           <div class="gal-title" id="mainGalTitle">主图 · 三版式任选</div>
           <div class="gallery" id="mainGallery" style="margin:10px 0 18px"></div>
+          <div id="backgroundSection" hidden>
+            <div class="gal-title" id="backgroundTitle">AI 场景背景</div>
+            <div class="gallery" id="backgroundGallery" style="margin:10px 0 18px"></div>
+          </div>
           <div class="gal-title" id="detailGalTitle"><span>详情页 · 头图 + 卖点分页 + 参数 + 信任</span><button class="stitch-btn" id="btnStitch" hidden>拼接长图下载</button></div>
           <div class="gallery g2" id="detailGallery" style="margin-top:10px"></div>
         </div>
@@ -716,10 +788,10 @@ body{
       </div>
     </div>
 
-    <!-- 规划节点 · AI 生图 -->
-    <div class="node future" id="nd-genimg" style="left:1260px;top:720px;width:340px">
-      <div class="nhead"><span class="nidx">?</span><div><h3>AI 生图</h3><p><span class="tag-soon">规划中</span></p></div></div>
-      <div class="nbody"><p>场景图、模特图、白底图重绘。<br>接入后挂入画布，与「生成引擎」并联输出。</p></div>
+    <!-- 海报背景与商品主体分层生成 -->
+    <div class="node" id="nd-genimg" style="left:1260px;top:720px;width:340px">
+      <div class="nhead"><span class="nidx">AI</span><div><h3>商品生图</h3><p id="imageModel">使用后端生图服务</p></div></div>
+      <div class="nbody"><p>参考图成套会把原片交给模型，分别生成主图和竖版详情。白底图取自原片。模板模式仅生成海报背景。</p></div>
     </div>
 
     <!-- 规划节点 · AI 生视频 -->
@@ -764,6 +836,32 @@ body{
     <p class="mdesc">三个主图版式已图层化：坐标 / 字号均为画布宽度的比例（0–1），占位符在渲染时解析。前端画布渲染器与后台 API 消费同一份 JSON——后台按 <code>template_id</code> 取定义即可自行合成。</p>
     <pre id="tplJsonPre"></pre>
     <div class="modal-foot"><button class="btn-main" id="tplClose">关闭</button></div>
+  </div>
+</div>
+<div id="suitePreview" hidden role="dialog" aria-label="商品套图预览">
+  <div class="suite-toolbar">
+    <button class="btn-ghost" id="suiteClose">← 进入画布</button>
+    <h2>商品套图预览</h2>
+    <button class="btn-ghost" id="suiteStitch">下载详情长图</button>
+    <button class="btn-main" id="suiteZip">打包下载</button>
+  </div>
+  <div class="suite-grid">
+    <div id="suiteIntro">
+      <div class="suite-heading"><b>参考原图</b></div>
+      <img id="suiteSource" alt="商品参考原图">
+      <h2 id="suiteProduct"></h2><div id="suiteSpecs"></div>
+      <div id="suitePoints"></div>
+      <a id="suiteAttribution" href="https://www.umall.com.au/products/lays-classic-american-original-flavour-potato-chips-70g" target="_blank" rel="noopener noreferrer" hidden>参考图来源 · Umall ↗</a>
+    </div>
+    <div id="suiteMainColumn">
+      <div class="suite-heading"><b>商品主图</b><span id="suiteMainLabel"></span></div>
+      <img id="suiteMain" alt="主图预览">
+      <div id="suiteThumbs"></div>
+    </div>
+    <div id="suiteDetailColumn">
+      <div class="suite-heading"><b>详情页</b><span id="suiteDetailLabel"></span></div>
+      <div id="suiteDetails"></div>
+    </div>
   </div>
 </div>
 <div id="toast"></div>
@@ -1140,9 +1238,8 @@ function buildVars(o,bkg){
 function renderTemplate(tpl,W,ctx,vars,img,noText){
   let flowY=0;
   function layer(L){
+    if(noText&&["text","chips","pill","checklist"].includes(L.type))return;
     switch(L.type){
-      case "text":case "chips":case "pill":case "checklist":
-        if(noText)break;
       case "rect":{
         ctx.fillStyle=resolveVars(L.fill,vars);
         rr(ctx,L.x*W,L.y*W,L.w*W,L.h*W,(L.radius||0)*W);ctx.fill();break}
@@ -1296,6 +1393,22 @@ function snapshotFields(){
   return v;
 }
 function loadFields(v){COPY_FIELDS.forEach(id=>$("#"+id).value=v[id]||"")}
+function rememberCopy(p,o){
+  const index=products.indexOf(p);
+  if(index<0)return;
+  if(index===curProduct&&copyTab!==index)switchCopyTab(index);
+  p.copy={...copyAll,...p.copy,inTitle:o.title,inPoints:o.points.join("\n"),inSpec:o.spec};
+  if(copyTab===index){loadFields(p.copy);$("#resetCopy").hidden=false}
+  renderCopyTabs();
+}
+function visionImage(img,max=1024){
+  const scale=Math.min(1,max/Math.max(img.width,img.height));
+  const c=cv(Math.max(1,Math.round(img.width*scale)),Math.max(1,Math.round(img.height*scale)));
+  const ctx=c.getContext("2d");
+  ctx.fillStyle="white";ctx.fillRect(0,0,c.width,c.height);
+  ctx.drawImage(img,0,0,c.width,c.height);
+  return c.toDataURL("image/jpeg",.9);
+}
 function commitCurrent(){
   const v=snapshotFields();
   if(copyTab==="all")copyAll=v;
@@ -1372,7 +1485,8 @@ function exportHref(c,maxKB){
   }
   return href;
 }
-async function buildOne(o,P,pre,mains,details){
+async function buildOne(o,P,pre){
+  const mains=[],details=[];
   const push=(arr,n)=>c=>arr.push({n:pre+n,c});
   if(curTpl==="promo"){
     promoMain(prodImage,o,0,P.main,push(mains,"红金热烈"));
@@ -1381,7 +1495,7 @@ async function buildOne(o,P,pre,mains,details){
     promoDeal(o,push(details,"优惠一览"));
   }else{
     const nt=P.noTextFirst;
-    const bkg=await getAiBkg(o,1024);
+    const bkg=curModel==="local"?null:await getAiBkg(o,1024);
     tplWhite(prodImage,o,P.main,push(mains,"主图A"),nt);
     tplPoster(prodImage,o,P.main,push(mains,"主图B"),nt,bkg);
     tplSplit(prodImage,o,P.main,push(mains,"主图C"),nt);
@@ -1405,119 +1519,229 @@ async function buildOne(o,P,pre,mains,details){
   const pre2=pre?pre.replace(/ · $/,"")+" · ":"";
   mains.forEach((it,i)=>it.n=pre2+"主图"+(i+1));
   details.forEach((it,i)=>it.n=pre2+"详情图"+(i+1));
+  return {mains,details};
+}
+function referenceSource(img){
+  if(/^data:image\/(png|jpeg|webp);base64,/i.test(img.src)&&img.src.length<10000000&&Math.max(img.width,img.height)<=2048)return img.src;
+  return visionImage(img,1800);
+}
+function selectedShots(){
+  const checked=new Set([...document.querySelectorAll("#shotChoices input:checked")].map(el=>el.value));
+  return (backendHealth?.referenceShots||[]).filter(shot=>checked.has(shot.id));
+}
+function shotEstimate(){
+  const chosen=selectedShots(),n=chosen.filter(s=>s.id!=="white").length;
+  const count=genMode==="auto"?Math.max(1,products.length):1;
+  $("#shotCost").textContent=`已选 ${chosen.length} 张 × ${count} 件商品 · 预计调用生图 ${n*count} 次`;
+}
+function showShotChoices(){
+  const shots=backendHealth?.referenceShots||[];
+  const box=$("#shotChoices");
+  if(shots.length&&!box.childElementCount){
+    for(const shot of shots){
+      const label=document.createElement("label"),input=document.createElement("input");
+      input.type="checkbox";input.value=shot.id;input.checked=true;input.dataset.kind=shot.kind;
+      label.append(input,shot.name);box.appendChild(label);
+    }
+  }
+  shotEstimate();
+}
+$("#shotChoices").onchange=shotEstimate;
+$("#shotGroups").onclick=e=>{
+  const kind=e.target.dataset.kind;
+  if(!kind)return;
+  for(const el of $("#shotChoices").querySelectorAll("input"))el.checked=kind==="all"||kind===el.dataset.kind;
+  shotEstimate();
+};
+let stopRequested=false;
+$("#stopShots").onclick=()=>{stopRequested=true;$("#stopShots").textContent="正在等待本张完成…"};
+async function asCanvas(src){
+  const im=await loadImgSrc(src),c=cv(im.naturalWidth,im.naturalHeight);
+  c.getContext("2d").drawImage(im,0,0);
+  return c;
+}
+async function runReference(p,o,source,extras,P,pre,mains,details){
+  const selected=selectedShots(),all=[...backendHealth.referenceShots];
+  if(P.white?.slot===1)all.sort((a,b)=>Number(b.id==="white")-Number(a.id==="white"));
+  if(p.lastSet?.platform!==curPlat)p.lastSet={platform:curPlat,items:new Map()};
+  const items=p.lastSet.items;
+  const style=(p.refStyle||"").trim();
+  let i=0,first;
+  for(const shot of selected){
+    if(stopRequested)break;
+    $("#genStatus").textContent=pre+"正在制作 "+(++i)+"/"+selected.length+" · "+shot.name+"…";
+    const r=await fetch(apiCfg.url,{method:"POST",signal:AbortSignal.timeout(320000),
+      headers:{"Content-Type":"application/json",...apiHeaders()},
+      body:JSON.stringify({mode:"reference",shot:shot.id,platform:curPlat,image:source,references:extras,
+        title:o.title,points:o.points,scene:o.scene,crowd:o.crowd,spec:o.spec,style})});
+    const result=await r.json();
+    if(!r.ok||!result.images?.[0])throw new Error(shot.name+" · "+(result.error||"未返回图片"));
+    const c=await asCanvas(result.images[0]);
+    items.set(shot.id,{c,href:result.images[0]});
+    if(!first&&shot.id!=="white")first=c;
+    const list=kind=>all.filter(s=>s.kind===kind&&items.has(s.id)).map((s,index)=>({
+      ...items.get(s.id),n:pre+(kind==="main"?"主图":"详情图")+(index+1)+" · "+s.name,
+    }));
+    p.lastSet.mains=list("main");p.lastSet.details=list("detail");
+    renderResults([...mains,...p.lastSet.mains],[...details,...p.lastSet.details],P);
+  }
+  if(stopRequested)throw new Error("已停止，已生成的图片保留在输出区");
+  return {mains:p.lastSet.mains,details:p.lastSet.details,review:first};
 }
 async function runGenerate(){
+  if($("#btnGen").disabled)return;
   if(!products.length){toast("请先在 ① 号节点上传产品图（支持批量）",1);return}
   commitCurrent();
   const P=PLATFORMS[curPlat];
   const st=$("#genStatus"),btn=$("#btnGen");
   const cpEl=$("#copyAgentTrace"),qcEl=$("#qcAgentTrace");
-  btn.disabled=true;st.className="";st.textContent="合成中…";
-  setTimeout(async()=>{
+  const useBackend=curModel!=="local" && !!apiCfg.url;
+  const reference=curTpl==="reference";
+  const engine=reference?"参考图成套":useBackend?"后端合成":"浏览器合成";
+  batchReport=[];renderBatchReport();
+  btn.disabled=true;$("#btnAutoPilot").disabled=true;$("#modelSelect").disabled=true;
+  stopRequested=false;$("#stopShots").hidden=!reference;$("#stopShots").textContent="完成本张后停止";
+  const controls=["#nd-product","#nd-style","#nd-copy","#nd-platform","#refOptions","#modeSeg","#tplSelect","#chatPanel","#nd-copyagent","#nd-qcagent","#btnBack"];
+  if(reference)controls.forEach(sel=>$(sel).inert=true);
+  st.className="status";st.textContent=engine+"中…";
+  await new Promise(resolve=>setTimeout(resolve,30));
     try{
-      const mains=[],details=[];
+      if(useBackend&&!backendHealth?.ok)await refreshBackend();
+      if(useBackend&&backendHealth?.ok===false)throw new Error("后端连接失败，请检查服务或切换到离线合成");
+      if(reference&&!usingBailian())throw new Error("参考图成套需要百炼后端，请检查服务配置");
+      if(reference&&!selectedShots().length)throw new Error("请至少选择一张需要制作的图片");
+      const mains=[],details=[],backgrounds=[];
+      cpEl.textContent="";qcEl.textContent="";
+      let reviewNeeded=false;
       const traceLine=(el,txt,cls)=>{
         const d=document.createElement("div");
         if(cls)d.className=cls;
         d.textContent=txt;el.appendChild(d);el.scrollTop=el.scrollHeight;
       };
       const runOne=async(p,pre)=>{
-        if(!p.cutout){p.cutout=lockSubject(p.img,60);p.layers=analyzeLayers(p.cutout)}
-        prodImage=productWorkImage(p);
-        const o=optsFor(p);o.cols=[dominantHue(prodImage),0];
-        if(copyAgentOn||curCopySrc==="auto"){
-          cpEl.innerHTML="";
-          if(curCopySrc==="auto"){
+        if(!reference&&!p.cutout){p.cutout=lockSubject(p.img,60);p.layers=analyzeLayers(p.cutout)}
+        const cutout=reference?p.img:productWorkImage(p);
+        const product=usingBailian()&&!reference?trimSubject(cutout):cutout;
+        prodImage=product;
+        const o=optsFor(p);o.cols=[dominantHue(product),0];
+        const brief={title:o.title,points:[...o.points],promo:o.promo,spec:o.spec,scene:o.scene,crowd:o.crowd};
+        const useVision=usingBailian()&&backendHealth.llm.vision;
+        const aiCopy=copyAgentOn||curCopySrc==="auto"||(reference&&(!o.title||!o.points.length));
+        const source=reference?referenceSource(p.img):useVision&&(aiCopy||qcAgentOn)?visionImage(p.img):undefined;
+        const extras=reference?(p.extras||[]).map(referenceSource):[];
+        if(aiCopy){
+          st.textContent=pre+(useVision?backendHealth.llm.model+" 正在识别商品并撰写文案…":"正在准备文案…");
+          if(curCopySrc==="auto"&&!useVision){
             const f=autoCopyFill(o);
-            traceLine(cpEl,f.length?"已生成骨架文案："+f.join("、")+"（接后台 LLM 后按产品图重写为正式文案）":"文案由客户提供，仅润色");
+            traceLine(cpEl,f.length?"已填充本地文案："+f.join("、"):"使用已有文案");
           }
-          (await copyAgentRun(o)).forEach(t=>traceLine(cpEl,t));
+          (await copyAgentRun(o,source,extras)).forEach(t=>traceLine(cpEl,t));
         }
         if(qcAgentOn){
-          qcEl.innerHTML="";
           for(let round=1;round<=2;round++){
             const issues=qcText(o);
             if(!issues.length){traceLine(qcEl,`${pre||"当前产品"}第${round}轮质检：通过`,"ok");break}
             let fixed=0;
             issues.forEach(is=>{
-              traceLine(qcEl,`第${round}轮 · ${is.type}：${is.detail}`,is.fix?"":"bad");
-              if(is.fix){is.apply(o);fixed++}
+              traceLine(qcEl,`第${round}轮 · ${is.type}：${is.detail}`,is.apply?"":"bad");
+              if(is.apply){is.apply(o);fixed++}
             });
+            if(issues.some(is=>!is.apply))reviewNeeded=true;
             if(!fixed){traceLine(qcEl,"存在需人工处理的问题，已按原文输出","bad");break}
           }
         }
-        const m0=mains.length;
-        await buildOne(o,P,pre,mains,details);
-        if(qcAgentOn){
-          const msg=await qcImage(prodImage,mains[m0].c);
-          if(msg)traceLine(qcEl,`${pre||"当前产品"}图文一致：${msg}`,"bad");
-          else traceLine(qcEl,`${pre||"当前产品"}图文一致：主图色调与产品相符`,"ok");
+        if(aiCopy&&useVision){
+          rememberCopy(p,o);
+          traceLine(cpEl,[o.title,...o.points].join(" · "),"ok");
+        }
+        st.textContent=pre+(useBackend&&backendHealth?.img?.configured&&curTpl!=="promo"
+          ?(backendHealth.img.model||"生图模型")+" 正在生成场景背景…":engine+"中…");
+        const suite=reference?await runReference(p,o,source,extras,P,pre,mains,details)
+          :useBackend?await cloudGenerate(o,P,pre,product):await buildOne(o,P,pre);
+        mains.push(...suite.mains);
+        details.push(...suite.details);
+        if(suite.background)backgrounds.push(suite.background);
+        if(qcAgentOn&&(!reference||suite.review)){
+          st.textContent=pre+"正在检查商品和成图的一致性…";
+          const posterIndex=P.white?.req&&P.white.slot<=1?2:1;
+          const main=reference?suite.review:suite.mains[suite.background?posterIndex:0].c;
+          const msg=await qcImage(product,main,source,brief,o);
+          if(msg)reviewNeeded=true;
+          traceLine(qcEl,(pre||"当前产品 · ")+(reference?"首张生成图 · ":"")+(msg||"图文一致性检查通过"),msg?"bad":"ok");
         }
       };
       if(genMode==="auto"){
         const missing=products.find(p=>{const m=optsFor(p);return !m.title||!m.points.length});
-        if(missing)throw new Error(`「${missing.name}」缺少主标题或卖点——在 ② 号节点切到该产品标签补写`);
+        if(!reference&&missing&&curCopySrc!=="auto")throw new Error(`「${missing.name}」缺少主标题或卖点——在文案节点切到该产品标签补写`);
         for(const p of products)await runOne(p,p.name+" · ");
-        renderResults(mains,details,P);
+        renderResults(mains,details,P,backgrounds);
         $("#btnStitch").hidden=true;
-        st.className="ok";
-        st.textContent=`全自动完成：${products.length} 个产品 · 共 ${mains.length+details.length} 张（${qcAgentOn?"已质检":"未质检"}）`;
+        st.className="status ok";
+        st.textContent=`${engine}完成 · ${products.length} 个产品 · 主图 ${mains.length} 张 + 详情页 ${details.length} 张`;
       }else{
         const p=products[curProduct]||products[0];
         const o0=optsFor(p);
-        if(!o0.title)throw new Error("请填写主标题");
-        if(!o0.points.length)throw new Error("请至少填写 1 个卖点（每行一个）");
+        if(!reference&&curCopySrc!=="auto"&&!o0.title)throw new Error("请填写主标题");
+        if(!reference&&curCopySrc!=="auto"&&!o0.points.length)throw new Error("请至少填写 1 个卖点（每行一个）");
         await runOne(p,"");
-        renderResults(mains,details,P);
-        st.className="ok";
-        st.textContent=`完成：主图 3 张 + 详情页 ${details.length} 张（${P.name} 规格${qcAgentOn?" · 已质检":""}）`;
+        renderResults(mains,details,P,backgrounds);
+        st.className="status ok";
+        st.textContent=`${engine}完成 · 主图 ${mains.length} 张 + 详情页 ${details.length} 张（${P.name}）`;
       }
-      toast("生成完成，逐张点击下载");
+      if(backgrounds.length)st.textContent+=" · AI 背景 "+backgrounds.length+" 张";
+      if(reviewNeeded){
+        st.classList.add("warn");st.textContent+=" · 请查看质检意见";
+      }
+      toast(reviewNeeded?"已生成，质检有提示，请人工复核":"生成完成，逐张点击下载");
     }catch(err){
-      st.className="err";st.textContent="生成失败："+err.message;
+      st.className="status err";st.textContent=(stopRequested?"":"生成失败：")+err.message;
       toast(err.message,1);
+    }finally{
+      btn.disabled=false;$("#btnAutoPilot").disabled=false;$("#modelSelect").disabled=false;
+      $("#stopShots").hidden=true;
+      if(reference)controls.forEach(sel=>$(sel).inert=false);
     }
-    btn.disabled=false;
-  },30);
 }
 $("#btnGen").addEventListener("click",runGenerate);
 /* 一键全自动：AI 文案 → 模板合成 → 两轮质检 → 输出 */
-/* 批量报表：记录每张图的名称/规格/耗时/成败，渲染在引擎节点内 */
+/* 批量报表：记录每张图的名称、规格和成败 */
 let batchReport=[];
 function renderBatchReport(){
   const el=$("#batchReport");if(!el)return;
   if(!batchReport.length){el.hidden=true;return}
   const okN=batchReport.filter(b=>b.ok).length;
   el.hidden=false;
-  el.innerHTML="<b>批量报表</b> · "+okN+"/"+batchReport.length+" 成功<br>"+
-    batchReport.map(b=>`<span class="${b.ok?"ok":"bad"}">${b.ok?"✓":"✗"}</span>${b.name} · ${b.size} · ${b.ms}ms`).join("<br>");
+  el.textContent="批量报表 · "+okN+"/"+batchReport.length+" 成功";
+  for(const b of batchReport){
+    const row=document.createElement("div");
+    row.textContent=(b.ok?"✓ ":"✗ ")+b.name+" · "+b.size;
+    if(!b.ok)row.className="bad";
+    el.appendChild(row);
+  }
 }
 $("#btnAutoPilot").addEventListener("click",async()=>{
-  if(!products.length){$("#genStatus").className="err";$("#genStatus").textContent="生成失败：请先在 ① 号节点上传产品图";toast("请先上传产品图",1);return}
+  if(!products.length){$("#genStatus").className="status err";$("#genStatus").textContent="生成失败：请先在 ① 号节点上传产品图";toast("请先上传产品图",1);return}
   const btn=$("#btnAutoPilot");btn.disabled=true;
-  batchReport=[];renderBatchReport();
   const t0=performance.now();
   const autoBtn=document.querySelector('#copySrcSeg button[data-s="auto"]');
   if(autoBtn&&!autoBtn.classList.contains("active"))autoBtn.click();
-  $("#genStatus").className="";$("#genStatus").textContent="全自动：文案 → 合成 → 质检 → 输出…";
+  $("#genStatus").className="status";$("#genStatus").textContent="全自动：文案 → 合成 → 质检 → 输出…";
   await runGenerate();
   const total=Math.round(performance.now()-t0);
-  const okAll=$("#genStatus").className==="ok";
+  const okAll=$("#genStatus").classList.contains("ok");
   if(okAll){
-    /* 从图库读回全部产出，逐张补耗时（按总耗时均摊，失败张为 0） */
-    const items=[...document.querySelectorAll("#mainGallery .shot .cap span"),
-                 ...document.querySelectorAll("#detailGallery .shot .cap span")];
-    const n=items.length||1;
-    items.forEach((sp,i)=>batchReport.push({
+    /* 从图库读回实际产出，耗时只记录整次运行。 */
+    const items=[...document.querySelectorAll("#galleryWrap .shot .cap span")];
+    items.forEach(sp=>batchReport.push({
       name:sp.textContent.replace(/ · \d+×\d+$/,""),size:(sp.textContent.match(/\d+×\d+/)||["-"])[0],
-      ok:true,ms:Math.round(total/n)}));
+      ok:true}));
   }else{
-    batchReport.push({name:"生成中断",size:"-",ok:false,ms:0});
+    batchReport.push({name:"生成中断",size:"-",ok:false});
   }
   renderBatchReport();
   if(okAll)
-    $("#genStatus").textContent=`⚡ 全自动完成：${batchReport.length} 张 · ${total}ms（AI 文案 → 模板合成 → 质检）`;
-  btn.disabled=false;btn.textContent="⚡ 一键全自动";
+    $("#genStatus").textContent+=` · 用时 ${(total/1000).toFixed(1)} 秒`;
+  btn.disabled=false;
 });
 
 /* ===== 内置 ZIP 写入器（store 无压缩，UTF-8 名）===== */
@@ -1571,10 +1795,11 @@ function downloadZip(list,label){
 }
 
 let lastDetailCanvases=[];
-function renderResults(mains,details,P){
+function renderResults(mains,details,P,backgrounds=[]){
   $("#emptyHint").hidden=true;$("#galleryWrap").hidden=false;
+  $("#previewSuite").hidden=curTpl!=="reference"||genMode==="auto"&&products.length>1;
   lastDetailCanvases=details.map(d=>d.c);
-  $("#btnStitch").hidden=details.length===0;
+  $("#btnStitch").hidden=details.length===0||genMode==="auto"&&products.length>1;
   const fill=(gal,items,grid)=>{
     gal.innerHTML="";
     items.forEach(it=>{
@@ -1583,34 +1808,53 @@ function renderResults(mains,details,P){
       const size=`${it.c.width}×${it.c.height}`;
       d.appendChild(it.c);
       const cap=document.createElement("div");cap.className="cap";
-      cap.innerHTML=`<span>${it.n} · ${size}</span>`;
+      const caption=document.createElement("span");
+      caption.textContent=`${it.n} · ${size}`;cap.appendChild(caption);
       const a=document.createElement("a");
       a.textContent="下载";
       a.download=safeName(`${it.n} · ${P.name}-${size}.png`);
-      a.href=exportHref(it.c,P.maxKB);
+      it.href??=exportHref(it.c,P.maxKB);
+      a.href=it.href;
       cap.appendChild(a);d.appendChild(cap);
-      it.c.addEventListener("click",()=>{
+      it.c.onclick=()=>{
         $("#lightboxImg").src=a.href;
         $("#lightboxDl").href=a.href;
         $("#lightboxDl").download=a.download;
         $("#lightbox").classList.add("open");
-      });
+      };
       gal.appendChild(d);
     });
   };
   fill($("#mainGallery"),mains);
+  $("#backgroundSection").hidden=!backgrounds.length;
+  $("#backgroundTitle").textContent="AI 场景背景 · "+(backgrounds[0]?.model||"");
+  fill($("#backgroundGallery"),backgrounds);
   fill($("#detailGallery"),details);
   /* 归集资产区：名字/分组(zip文件夹)/下载文件名 与图库一致 */
-  ASSETS=[...mains,...details].map(it=>{
-    const pm=it.n.match(/^(.*?) · (?:主图|详情图)/);
+  ASSETS=[...mains,...details,...backgrounds].map(it=>{
+    const pm=it.n.match(/^(.*?) · (?:主图|详情图|场景背景)/);
     return{n:it.n,group:safeName(pm?pm[1]:""),
       fn:safeName(`${it.n} · ${P.name}-${it.c.width}×${it.c.height}.png`),
-      href:exportHref(it.c,P.maxKB),sel:false,bytes:null};
+      href:it.href,sel:false,bytes:null};
   });
   renderAssets();
 }
 /* ===== 资产区 ===== */
 let ASSETS=[];
+function restoreReferenceResults(){
+  if(curTpl!=="reference")return;
+  const saved=products[curProduct]?.lastSet,st=$("#genStatus");
+  if(saved?.platform===curPlat&&saved.mains){
+    renderResults(saved.mains,saved.details,PLATFORMS[curPlat]);
+    st.className="status ok";
+    st.textContent="已载入 "+saved.mains.length+" 张主图 + "+saved.details.length+" 张详情图";
+  }else{
+    lastDetailCanvases=[];ASSETS=[];renderAssets();
+    $("#mainGallery").replaceChildren();$("#detailGallery").replaceChildren();
+    $("#emptyHint").hidden=false;$("#galleryWrap").hidden=true;
+    st.className="status";st.textContent="等待制作…";
+  }
+}
 function renderAssets(){
   const g=$("#assetGrid");if(!g)return;
   g.innerHTML="";
@@ -1642,11 +1886,95 @@ $("#assetGroupApply").addEventListener("click",()=>{
 });
 $("#assetZipAll").addEventListener("click",()=>downloadZip(ASSETS,"资产包"));
 $("#assetZipSel").addEventListener("click",()=>downloadZip(ASSETS.filter(a=>a.sel),"资产包-选中"));
+function openPreview(){
+  const p=products[curProduct];
+  if(!p||!ASSETS.length)return;
+  const copy=optsFor(p),display=$("#suitePreview");
+  const mainCount=$("#mainGallery").children.length;
+  const main=ASSETS.slice(0,mainCount),detail=ASSETS.slice(mainCount,mainCount+lastDetailCanvases.length);
+  $("#suiteProduct").textContent=copy.title||p.name;
+  $("#suiteSpecs").textContent=copy.spec;
+  $("#suitePoints").textContent=copy.points.join("\n");
+  $("#suiteAttribution").hidden=!p.example;
+  $("#suiteMainColumn").hidden=!main.length;
+  $("#suiteDetailColumn").hidden=!detail.length;
+  $("#suiteDetailLabel").textContent=detail.length+" 屏 · 点击放大";
+  $("#suiteZip").textContent="打包下载 "+ASSETS.length+" 张";
+  $("#suiteStitch").disabled=$("#btnStitch").hidden;
+  const zoom=(src,filename)=>{
+    $("#lightboxImg").src=src;$("#lightboxDl").href=src;$("#lightboxDl").download=filename;
+    $("#lightbox").classList.add("open");
+  };
+  const source=referenceSource(p.img);
+  $("#suiteSource").src=source;
+  $("#suiteSource").onclick=()=>zoom(source,p.name);
+  const thumbs=$("#suiteThumbs"),strip=$("#suiteDetails");
+  thumbs.replaceChildren();strip.replaceChildren();
+  main.forEach((item,i)=>{
+    const thumb=document.createElement("button"),img=new Image();
+    img.src=item.href;img.alt=item.n;thumb.title=item.n;thumb.appendChild(img);
+    thumb.onclick=()=>{
+      for(const t of thumbs.children)t.setAttribute("aria-pressed",String(thumb===t));
+      $("#suiteMain").src=item.href;$("#suiteMain").onclick=()=>zoom(item.href,item.fn);
+      $("#suiteMainLabel").textContent=item.n+"　"+(i+1)+" / "+main.length;
+    };
+    thumbs.appendChild(thumb);
+  });
+  thumbs.firstElementChild?.click();
+  detail.forEach(item=>{
+    const img=new Image();img.alt=item.n;img.src=item.href;img.title=item.n;
+    img.onclick=()=>zoom(item.href,item.fn);strip.appendChild(img);
+  });
+  display.hidden=false;display.scrollTop=0;
+}
+$("#previewSuite").onclick=openPreview;
+$("#suiteZip").onclick=()=>downloadZip(ASSETS,safeName($("#suiteProduct").textContent)+"-套图");
+$("#suiteStitch").onclick=()=>$("#btnStitch").click();
+$("#suiteClose").onclick=()=>{
+  $("#suitePreview").hidden=true;
+  if(location.hash==="#chips")history.replaceState(null,"","#studio");
+};
+async function loadChipsExample(){
+    const existing=products.findIndex(p=>p.example);
+    if(existing!==-1)return existing;
+    const r=await fetch(apiBase(apiCfg.url)+"/examples/chips",{headers:apiHeaders()});
+    if(!r.ok)throw new Error("无法载入本机案例");
+    const {brief,source,shots}=await r.json();
+    const img=await loadImgSrc(source);
+    const items=new Map(await Promise.all(shots.map(async s=>[s.id,{c:await asCanvas(s.src),href:s.src}])));
+    const group=(kind,prefix)=>shots.filter(s=>s.kind===kind).map((s,i)=>({
+      ...items.get(s.id),n:prefix+(i+1)+" · "+s.name,
+    }));
+    const mains=group("main","主图"),details=group("detail","详情图");
+    const p={img,name:"乐事原味薯片.jpg",cutout:null,layers:[],example:true,refStyle:brief.style,
+      copy:{inTitle:brief.title,inPoints:brief.points.join("\n"),inSpec:brief.spec,inScene:brief.scene},
+      lastSet:{platform:brief.platform,items,mains,details}};
+    return products.push(p)-1;
+}
+$("#showChips").onclick=async()=>{
+  const btn=$("#showChips");btn.disabled=true;btn.textContent="正在载入案例…";
+  try{
+    if($("#btnGen").disabled)throw new Error("请等待当前生成结束");
+    const index=await loadChipsExample();
+    demoStop();demoRan=true;
+    $("#modeSeg button[data-m=semi]").click();
+    openStudio("reference");setPlatform(products[index].lastSet.platform);
+    selectProduct(index);switchCopyTab(index);
+    if(curCopySrc!=="manual")$("#copySrcSeg button[data-s=manual]").click();
+    $("#shotGroups button[data-kind=none]").click();
+    layoutLanes();drawWires();openPreview();
+  }catch(e){toast(e.message,1)}
+  finally{btn.disabled=false;btn.textContent="查看薯片案例"}
+};
 $("#lightbox").addEventListener("click",e=>{
   if(e.target.id==="lightboxDl")return;
   $("#lightbox").classList.remove("open");
 });
-window.addEventListener("keydown",e=>{if(e.key==="Escape")$("#lightbox").classList.remove("open")});
+window.addEventListener("keydown",e=>{
+  if(e.key!=="Escape")return;
+  if($("#lightbox").classList.contains("open"))$("#lightbox").classList.remove("open");
+  else if(!$("#suitePreview").hidden)$("#suiteClose").click();
+});
 
 /* ================= 平台选择 ================= */
 function setPlatform(p){
@@ -1654,6 +1982,7 @@ function setPlatform(p){
   const el=document.querySelector(`.plat[data-p="${p}"]`);
   if(el)el.classList.add("active");
   curPlat=p;$("#specNote").textContent=PLATFORMS[p].note;
+  restoreReferenceResults();
   flashNode("platform");
 }
 $("#platGrid").addEventListener("click",e=>{
@@ -1682,12 +2011,57 @@ function loadFile(f){
     img.src=r.result};
   r.readAsDataURL(f);
 }
+$("#refStyle").oninput=()=>{
+  if(products[curProduct])products[curProduct].refStyle=$("#refStyle").value;
+};
 function selectProduct(i){
+  const previous=products[curProduct],next=products[i];
+  if(!previous&&!next.example)next.refStyle??=$("#refStyle").value;
+  $("#refStyle").value=next.refStyle||"";
+  if(previous?.example&&!next.example&&!selectedShots().length)$("#shotGroups button[data-kind=all]").click();
   curProduct=i;
   prodImage=productWorkImage(products[i]);
   renderStrip();renderLockPanel();renderCopyTabs();
   if(copyTab!=="all"&&copyTab!==i)switchCopyTab(i);
+  renderReferenceInputs();shotEstimate();restoreReferenceResults();
 }
+function renderReferenceInputs(){
+  const p=products[curProduct],box=$("#refExtras"),ref=curTpl==="reference";
+  $("#lockControls").hidden=ref;
+  $("#layerWrap").hidden=ref||!p?.layers.length;
+  box.hidden=!ref||!p;box.replaceChildren();
+  $("#dropzone b").textContent=ref?"上传正面图 · 每张为独立商品":"点击或拖入产品图（可多选）";
+  $("#dropzone span").textContent=ref?"选中商品后可再补两张同款素材":"PNG / JPG";
+  if(box.hidden)return;
+  const extras=p.extras||[];
+  extras.forEach((img,i)=>{
+    const b=document.createElement("button"),thumb=document.createElement("img");
+    thumb.src=img.src;thumb.alt="补充图"+(i+1);
+    b.append(thumb," ×");b.title="移除此图";
+    b.onclick=()=>{extras.splice(i,1);renderReferenceInputs()};
+    box.appendChild(b);
+  });
+  if(extras.length<2){
+    const b=document.createElement("button");
+    b.textContent="＋ 同款参考图 "+extras.length+"/2";
+    b.onclick=()=>$("#extraInput").click();box.appendChild(b);
+  }
+}
+$("#extraInput").onchange=async e=>{
+  const p=products[curProduct],files=[...e.target.files];
+  e.target.value="";if(!p)return;
+  p.extras??=[];
+  if(p.extras.length+files.length>2){toast("每件商品最多补充两张同款参考图",1);return}
+  try{
+    const imgs=await Promise.all(files.map(async file=>{
+      const data=await new Promise((resolve,reject)=>{
+        const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);
+      });
+      return loadImgSrc(data);
+    }));
+    p.extras.push(...imgs);renderReferenceInputs();
+  }catch{toast("无法读取补充参考图",1)}
+};
 function renderStrip(){
   const strip=$("#thumbStrip");
   strip.hidden=products.length===0;strip.innerHTML="";
@@ -1820,6 +2194,21 @@ function productWorkImage(p){
   }
   return p.img;
 }
+// 锁定主体后裁掉透明边距，让商品按自身比例落在场景台面上。
+function trimSubject(img){
+  if(!img.getContext)return img;
+  const {width:w,height:h}=img,d=img.getContext("2d").getImageData(0,0,w,h).data;
+  let left=w,top=h,right=-1,bottom=-1;
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    if(d[(y*w+x)*4+3]<12)continue;
+    left=Math.min(left,x);right=Math.max(right,x);
+    top=Math.min(top,y);bottom=Math.max(bottom,y);
+  }
+  if(right<left||bottom<top||(!left&&!top&&right===w-1&&bottom===h-1))return img;
+  const c=cv(right-left+1,bottom-top+1);
+  c.getContext("2d").drawImage(img,-left,-top);
+  return c;
+}
 $("#tolRange").addEventListener("input",()=>{});
 $("#btnLock").addEventListener("click",()=>{
   const p=products[curProduct];if(!p)return;
@@ -1836,7 +2225,7 @@ $("#modeSeg").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   genMode=b.dataset.m;
   document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.toggle("active",x===b));
-  $("#btnGen").textContent=genMode==="auto"?"一键成图 · 全部产品":"开 始 生 成";
+  updateGenerateLabel();shotEstimate();restoreReferenceResults();
 });
 $("#loadSample").addEventListener("click",()=>{
   const c=cv(800,800),x=c.getContext("2d");
@@ -1864,8 +2253,12 @@ $("#loadSample").addEventListener("click",()=>{
 
 /* ================= 视图切换：导航站 ⇄ 画布 ================= */
 function openStudio(tpl){
-  setTpl(tpl||curTpl);
+  setTpl(tpl||(usingBailian()?"reference":curTpl));
   $("#homeView").hidden=true;$("#studioView").hidden=false;
+  if(!demoRan){
+    layoutLanes();demoRan=true;
+    demoTimer=setTimeout(demoStart,700);
+  }
   applyView();drawWires();
 }
 $("#btnStart").onclick=()=>openStudio();
@@ -1877,14 +2270,16 @@ $("#navAdmin").onclick=e=>{e.preventDefault();openAdmin()};
 
 /* ================= 功能模板 ================= */
 const STYLE_PRESETS=[
+  {id:"reference",name:"参考图成套",desc:"同款多角度 · AI 主图与详情页"},
   {id:"main",name:"白底极简",desc:"干净直给 · 全平台通用"},
-  {id:"poster",name:"渐变海报 + AI 背景",desc:"氛围感强 · 可接生图 API"},
+  {id:"poster",name:"场景海报 + AI 背景",desc:"主体保真 · 背景单独下载"},
   {id:"split",name:"左右卖点",desc:"卖点列表式 · 电器美妆"},
   {id:"promo",name:"大促红金",desc:"活动氛围 · 618/双11"}];
 function renderStyleCards(){
   const wrap=$("#styleCards");if(!wrap)return;
   wrap.innerHTML="";
   STYLE_PRESETS.forEach(sp=>{
+    if(sp.id==="reference"&&!backendHealth?.referenceShots?.length)return;
     const b=document.createElement("button");
     b.className="copy-tab"+(curTpl===sp.id?" active":"");
     b.style.cssText="display:block;width:100%;text-align:left;margin-bottom:6px";
@@ -1894,12 +2289,28 @@ function renderStyleCards(){
   });
 }
 let curTpl="main";
+function updateGenerateLabel(){
+  $("#btnGen").textContent=curTpl==="reference"
+    ?(genMode==="auto"?"按勾选生成 · 全部商品":"生成勾选图片")
+    :(genMode==="auto"?"一键成图 · 全部产品":"开 始 生 成");
+}
 function setTpl(t){
+  if(t==="reference"&&backendHealth?.ok&&!backendHealth.referenceShots?.length)t="main";
+  if(t==="reference"&&backendHealth?.referenceShots?.length)$("#modelSelect").value=curModel="backend";
   curTpl=t;$("#tplSelect").value=t;
+  const ref=t==="reference";
+  $("#refOptions").hidden=!ref;$("#engineList").hidden=ref;
+  $("#viewTplJson").hidden=ref;
+  if(ref)showShotChoices();
+  renderReferenceInputs();updateGenerateLabel();
   $("#promoFields").hidden=(t!=="promo");
   $("#emptyHint").hidden=false;$("#galleryWrap").hidden=true;
-  const st=$("#genStatus");st.className="";st.textContent="等待素材与文案…";
-  if(t==="promo"){
+  const st=$("#genStatus");st.className="status";st.textContent="等待素材与文案…";
+  if(ref){
+    $("#mainGalTitle").textContent="商品主图";
+    $("#detailGalTitle span").textContent="商品详情 · 竖版分屏";
+    restoreReferenceResults();
+  }else if(t==="promo"){
     $("#mainGalTitle").innerHTML='<span>大促主图 · 两套氛围</span>';
     $("#detailGalTitle").innerHTML='<span>大促详情 · 头图 + 优惠 + 卖点</span><button class="stitch-btn" id="btnStitch" hidden>拼接长图下载</button>';
     $("#engineList").innerHTML=
@@ -1910,14 +2321,14 @@ function setTpl(t){
     $("#mainGalTitle").innerHTML='<span>主图 · 三版式任选</span>';
     $("#detailGalTitle").innerHTML='<span>详情页 · 头图 + 卖点分页 + 参数 + 信任</span><button class="stitch-btn" id="btnStitch" hidden>拼接长图下载</button>';
     $("#engineList").innerHTML=
-      "<li>主图 3 张：白底极简 / 渐变海报 / 左右卖点，三版式任选</li>"+
+      "<li>三种主图版式，按平台追加白底图和竖版图</li>"+
       "<li>详情页全套：头图 + 卖点分页 + 参数图 + 信任模块</li>"+
       "<li>尺寸自动匹配所选平台，PNG 原图下载</li>";
   }
 }
 $("#tplSelect").addEventListener("change",e=>setTpl(e.target.value));
 const _setTpl=setTpl;
-setTpl=function(t){_setTpl(t);renderStyleCards()};
+setTpl=function(t){_setTpl(t);renderStyleCards();updateEngineNote()};
 
 /* ================= 模板图层定义查看器 ================= */
 $("#viewTplJson").onclick=()=>{
@@ -2109,20 +2520,74 @@ document.addEventListener("click",e=>{
   const c=cv(W,H),x=c.getContext("2d");
   let y=0;
   for(const d of lastDetailCanvases){x.drawImage(d,0,y);y+=d.height}
-  const a=document.createElement("a");
-  a.download=`详情长图-${W}x${H}.png`;
-  a.href=c.toDataURL("image/png");
-  a.click();
-  toast(`已拼接 ${lastDetailCanvases.length} 页 · ${W}×${H}px，开始下载`);
+  const count=lastDetailCanvases.length;
+  c.toBlob(blob=>{
+    if(!blob){toast("长图导出失败，请分屏下载",1);return}
+    const a=document.createElement("a"),url=URL.createObjectURL(blob);
+    a.download=`详情长图-${W}x${H}.png`;a.href=url;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),15000);
+    toast(`已拼接 ${count} 页 · ${W}×${H}px，开始下载`);
+  },"image/png");
 });
 
 /* ================= 模型接入（后台统一 API） ================= */
 const MODELS={seedream:"Seedream（字节跳动）","gpt-image":"GPT Image（OpenAI）",
               wanxiang:"通义万相（阿里云）",custom:"自定义模型端点"};
-let curModel="local",forceLocal=false;
+// 5173 是独立预览页。由 Node 提供的画布直接使用当前站点，文件模式保持离线。
+const devOrigin=location.protocol==="http:"&&["localhost","127.0.0.1"].includes(location.hostname)
+  ? (location.port==="5173"?"http://127.0.0.1:8788":location.origin) : "";
 let apiCfg;
-try{apiCfg=JSON.parse(localStorage.getItem("ecom_api")||"{}")}catch(e){apiCfg={}}
-apiCfg=Object.assign({},apiCfg,{url:apiCfg.url||"",key:apiCfg.key||""});
+try{apiCfg=JSON.parse(localStorage.getItem("ecom_api")||"{}")||{}}catch(e){apiCfg={}}
+apiCfg={url:devOrigin?devOrigin+"/ecom/generate":"",key:"",...apiCfg};
+let curModel=devOrigin && apiCfg.url===devOrigin+"/ecom/generate" ? "backend" : "local";
+let backendHealth=null;
+function apiBase(url){
+  return url.replace(/\/+$/,"").replace(/\/ecom\/generate$/,"");
+}
+function apiHeaders(key=apiCfg.key){
+  return key?{Authorization:"Bearer "+key}:{};
+}
+async function getHealth(url,key){
+  const r=await fetch(apiBase(url)+"/health",{headers:apiHeaders(key),cache:"no-store",signal:AbortSignal.timeout(5000)});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const health=await r.json();
+  if(!health.ok)throw new Error("后端未就绪");
+  return health;
+}
+async function refreshBackend(){
+  const cfg=apiCfg;
+  backendHealth=null;
+  updateEngineNote();
+  if(!cfg.url)return;
+  try{
+    const health=await getHealth(cfg.url,cfg.key);
+    if(cfg===apiCfg)backendHealth=health;
+  }catch(e){
+    if(cfg===apiCfg)backendHealth={ok:false};
+  }
+  updateEngineNote();
+}
+function agentEndpoint(action){
+  if(usingBailian())return apiBase(apiCfg.url)+"/agent/"+action;
+  const prefix=(apiCfg.chat||"").replace(/\/+$/,"").replace(/\/chat$/,"");
+  if(prefix)return prefix+"/"+action;
+  return apiCfg.url?apiBase(apiCfg.url)+"/agent/"+action:"";
+}
+function agentAvailable(){
+  return curModel!=="local"&&(!!apiCfg.chat || (!!apiCfg.url && backendHealth?.llm?.hasKey!==false && backendHealth?.ok!==false));
+}
+function usingBailian(){return curModel==="backend"&&backendHealth?.provider==="bailian"}
+function directChat(){return curModel!=="local"&&!usingBailian()&&!!apiCfg.llm}
+async function postAgent(action,data){
+  const url=agentEndpoint(action);
+  const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",...apiHeaders()},
+    body:JSON.stringify(data),signal:AbortSignal.timeout(100000)});
+  if(!r.ok){
+    const error=await r.json().catch(()=>({}));
+    throw new Error(error.error||"/agent/"+action+" HTTP "+r.status);
+  }
+  return r.json();
+}
 /* API 配置已迁移至管理后台（服务配置区）——普通用户不可见、不可改 */
 function renderApiCfg(){
   $("#cfgUrl").value=apiCfg.url;$("#cfgKey").value=apiCfg.key;$("#cfgChat").value=apiCfg.chat||"";
@@ -2134,7 +2599,7 @@ function saveApiCfg(){
   apiCfg={url:$("#cfgUrl").value.trim(),key:$("#cfgKey").value.trim(),chat:$("#cfgChat").value.trim(),img:$("#cfgImg").value.trim(),imgModel:$("#cfgImgModel").value.trim(),
     proto:$("#cfgProto").value,llm:$("#cfgLlm").value.trim(),llmModel:$("#cfgLlmModel").value.trim(),llmKey:$("#cfgLlmKey").value.trim()};
   try{localStorage.setItem("ecom_api",JSON.stringify(apiCfg))}catch(e){}
-  updateEngineNote();
+  refreshBackend();
   toast(apiCfg.url?"已保存服务配置（后端 API）":"已清除服务配置");
 }
 $("#cfgLlmTest").onclick=async()=>{
@@ -2169,15 +2634,59 @@ $("#cfgImgTest").onclick=async()=>{
       :"✗ 返回缺少 b64_json："+JSON.stringify(j).slice(0,200);
   }catch(e){out.textContent="✗ 生图测试失败："+e.message}
 };
-$("#modelSelect").addEventListener("change",e=>{curModel=e.target.value;updateEngineNote()});
+$("#modelSelect").addEventListener("change",e=>{
+  curModel=e.target.value;
+  if(curModel==="local"&&curTpl==="reference")setTpl("main");
+  updateEngineNote();
+});
 function updateEngineNote(){
-  const el=$(".engine-note");
-  if(curModel==="local"){
-    el.innerHTML="本地版式合成引擎";
-  }else if(apiCfg.url){
-    el.innerHTML=`当前模型：${MODELS[curModel]}<br>请求将发送至你的后台统一转发`;
+  const el=$(".engine-note"),label=$("#engineLocation");
+  const llm=backendHealth?.llm?.hasKey?backendHealth.llm.model:"";
+  const image=backendHealth?.img?.configured?backendHealth.img.model||"生图服务":"";
+  const provider=backendHealth?.provider==="bailian"?"百炼":"后端";
+  const managed=backendHealth?.provider==="bailian";
+  $("#showChips").hidden=!backendHealth?.hasExample;
+  $("#tplSelect option[value=reference]").hidden=!backendHealth?.referenceShots?.length;
+  for(const option of $("#modelSelect").options){
+    option.hidden=managed&&!["backend","local"].includes(option.value);
+  }
+  if(managed&&curModel!=="local")$("#modelSelect").value=curModel="backend";
+  for(const [id,active] of [["homeImageStatus",image],["homeModelStatus",llm||image]]){
+    const tag=$("#"+id);
+    tag.textContent=active?"已配置":"待配置";
+    tag.className=active?"tag on":"tag soon";
+  }
+  $("#homeModelNote").textContent=llm||image
+    ?provider+" · 对话与文案 "+(llm||"未配置")+" · 商品生图 "+(image||"未配置")
+    :"后端统一管理对话和生图模型。可在管理员入口检查连接状态。";
+  $("#chatMode").textContent=directChat()?"直连模型":agentAvailable()?llm||"后端对话":"本地规则式";
+  $("#copyModel").textContent=$("#chatMode").textContent;
+  $("#imageModel").textContent=curModel==="local"?"已选择离线合成":image||"未配置生图服务";
+  $('#modelSelect option[value="backend"]').textContent=provider+"合成 · "+(image||"使用服务配置");
+  $("#btnAutoPilot").textContent=curModel!=="local"&&image&&curTpl!=="promo"
+    ?"⚡ 一键全自动（AI 文案 → 生图 → 质检）":"⚡ 一键全自动（文案 → 合成 → 质检）";
+  if(curModel==="local"||!apiCfg.url){
+    label.textContent="浏览器本地合成";
+    el.textContent=curModel==="local"?"本地版式合成引擎":"未填写生成 API 地址，将使用本地合成";
+    return;
+  }
+  if(!backendHealth){
+    label.textContent="正在检查后端…";
+    el.textContent="正在连接后端…";
+  }else if(!backendHealth.ok){
+    label.textContent="后端未就绪";
+    el.textContent="请检查后台服务配置，或切换本地版式合成";
   }else{
-    el.innerHTML=`当前模型：${MODELS[curModel]}<br>未接入后台 · 回退本地引擎`;
+    if(curTpl==="reference"&&usingBailian()){
+      label.textContent="百炼已连接 · 参考图成套";
+      el.textContent="参考图将发往百炼。缺少标题或卖点时自动写文案，重新生成只替换勾选的图片。白底图沿用原片。";
+      $("#btnAutoPilot").textContent="⚡ 重新写文案并生成勾选图片";
+      showShotChoices();
+      return;
+    }
+    label.textContent=provider+"已连接 · "+(image&&curTpl!=="promo"?"AI 场景背景":"模板合成");
+    el.textContent=llm?"对话与文案 · "+llm:"文案和质检使用本地规则";
+    if(usingBailian())el.textContent+=(curTpl==="promo"?" · 大促模板不调用生图":" · 每件商品生成 1 张背景")+"。AI 文案和质检会将商品图发往百炼。";
   }
 }
 function loadImgSrc(src){
@@ -2188,43 +2697,40 @@ function loadImgSrc(src){
     im.src=src;
   });
 }
-async function cloudGenerate(o,P){
-  const btn=$("#btnGen"),st=$("#genStatus");
-  btn.disabled=true;st.className="";st.textContent=`已发送至后台 · 模型：${MODELS[curModel]}…`;
-  const ctrl=new AbortController();
-  const timer=setTimeout(()=>ctrl.abort(),30000);
-  try{
-    const r=await fetch(apiCfg.url,{method:"POST",signal:ctrl.signal,
-      headers:Object.assign({"Content-Type":"application/json"},
-        apiCfg.key?{Authorization:"Bearer "+apiCfg.key}:{}),
-      body:JSON.stringify({model:curModel,template:curTpl,platform:curPlat,
-        templates:curTpl==="main"?TEMPLATE_LIBRARY:[],
-        main_size:P.main,detail_width:P.detail,
-        title:o.title,points:o.points,promo:o.promo,
-        price:o.price,strike:o.strike,deal:o.deal,
-        spec:o.spec,trust:o.trust,crowd:o.crowd,scene:o.scene,
-        image:prodImage.src||prodImage.toDataURL("image/png")})});
-    if(!r.ok)throw new Error("HTTP "+r.status);
-    const j=await r.json();
-    const urls=Array.isArray(j.images)?j.images:null;
-    if(!urls||!urls.length)throw new Error("响应缺少 images 字段");
-    const mains=[],details=[];
-    for(let i=0;i<urls.length;i++){
-      const im=await loadImgSrc(urls[i]);
-      const c=cv(im.naturalWidth||im.width,im.naturalHeight||im.height);
-      c.getContext("2d").drawImage(im,0,0);
-      (i<3?mains:details).push({n:(i<3?"云端主图 ":"云端详情 ")+String(i+1).padStart(2,"0"),c});
-    }
-    renderResults(mains,details,P);
-    st.className="ok";st.textContent=`完成：后台返回 ${urls.length} 张（${MODELS[curModel]}）`;
-    toast("云端模型生成完成，逐张点击下载");
-  }catch(err){
-    st.className="err";st.textContent="云端调用失败，已回退本地引擎";
-    toast(`模型调用失败：${err.message} · 已回退本地版式合成`,1);
-    forceLocal=true;$("#btnGen").click();forceLocal=false;
-  }finally{clearTimeout(timer);btn.disabled=false;}
+async function cloudGenerate(o,P,pre,product){
+  const r=await fetch(apiCfg.url,{method:"POST",signal:AbortSignal.timeout(260000),
+    headers:{"Content-Type":"application/json",...apiHeaders()},
+    body:JSON.stringify({model:curModel,template:curTpl,platform:curPlat,
+      templates:curTpl==="main"?TEMPLATE_LIBRARY:[],
+      main_size:P.main,detail_width:P.detail,
+      title:o.title,points:o.points,promo:o.promo,
+      price:o.price,strike:o.strike,deal:o.deal,
+      spec:o.spec,trust:o.trust,crowd:o.crowd,scene:o.scene,
+      includeBackground:true,image:product.src||product.toDataURL("image/png")})});
+  if(!r.ok){
+    const error=await r.json().catch(()=>({}));
+    throw new Error(error.error||"后端 HTTP "+r.status);
+  }
+  const {images,mainCount=3,background}=await r.json();
+  if(!Array.isArray(images)||!images.length)throw new Error("响应缺少 images 字段");
+  if(!Number.isInteger(mainCount)||mainCount<1||mainCount>images.length)throw new Error("后端返回的主图数量无效");
+  const mains=[],details=[];
+  for(const src of images){
+    const im=await loadImgSrc(src);
+    const c=cv(im.naturalWidth||im.width,im.naturalHeight||im.height);
+    c.getContext("2d").drawImage(im,0,0);
+    const isMain=mains.length<mainCount;
+    const items=isMain?mains:details;
+    items.push({n:pre+(isMain?"主图":"详情图")+(items.length+1),c});
+  }
+  const suite={mains,details};
+  if(background?.src){
+    const im=await loadImgSrc(background.src),c=cv(im.naturalWidth,im.naturalHeight);
+    c.getContext("2d").drawImage(im,0,0);
+    suite.background={n:pre+"场景背景",model:background.model,c};
+  }
+  return suite;
 }
-
 /* ================= Agent 预置提示词（对外不可见 · 管理员后台维护） =================
  * 本地演示：密钥 admin，覆盖值存 localStorage；
  * 生产环境：预置提示词仅存后台，前端永不接收明文，由服务端注入 LLM system。
@@ -2372,27 +2878,20 @@ $("#adminLogin").addEventListener("click",()=>{
 $("#cfgSave").addEventListener("click",saveApiCfg);
 $("#cfgTest").addEventListener("click",async()=>{
   const out=$("#cfgTestOut"),btn=$("#cfgTest");
-  const url=$("#cfgUrl").value.trim();
+  const url=$("#cfgUrl").value.trim(),key=$("#cfgKey").value.trim();
   out.hidden=false;
-  if(!url){out.innerHTML='<span style="color:#ff6b6b">✗ 请先填写生成 API 地址</span>';return}
+  if(!url){out.textContent="请先填写生成 API 地址";return}
   btn.disabled=true;btn.textContent="测试中…";
-  out.innerHTML='<span style="opacity:.6">POST '+url.replace(/</g,"&lt;")+' …</span>';
+  out.textContent="正在检查后端状态…";
   const t0=performance.now();
   try{
-    const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json",
-      ...($("#cfgKey").value.trim()?{"Authorization":"Bearer "+$("#cfgKey").value.trim()}:{})},
-      body:JSON.stringify({model:"local",template:"main-white",test:true,
-        params:{title:"连通性测试",points:["探活请求","忽略生成结果"]}})});
-    const ms=Math.round(performance.now()-t0);
-    const txt=await r.text();
-    const ok=r.ok,snippet=txt.length>200?txt.slice(0,200)+"…":txt;
-    out.innerHTML=(ok?'<span style="color:#7ddb8a">✓ '+r.status+" "+r.statusText+"</span>"
-                    :'<span style="color:#ff6b6b">✗ HTTP '+r.status+"</span>")
-      +" · "+ms+"ms\n"+snippet.replace(/</g,"&lt;").replace(/\n/g,"<br>");
+    const health=await getHealth(url,key);
+    if(url===apiCfg.url&&key===apiCfg.key){backendHealth=health;updateEngineNote()}
+    out.textContent="✓ 后端已连接 · v"+health.version+" · "+Math.round(performance.now()-t0)+"ms\n"
+      +"支持 "+health.platforms.length+" 个平台 · "+health.templates.length+" 套模板\n"
+      +"对话模型 "+(health.llm?.hasKey?health.llm.model:"未配置")+" · 生图模型 "+(health.img?.configured?health.img.model||"已配置":"未配置");
   }catch(e){
-    const ms=Math.round(performance.now()-t0);
-    out.innerHTML='<span style="color:#ff6b6b">✗ 连接失败</span> · '+ms+"ms\n"+String(e&&e.message||e).replace(/</g,"&lt;")
-      +"<br><span style='opacity:.6'>常见原因：地址不可达、服务未启动，或后端未放行 CORS（需允许此页面的跨域 POST 与 Authorization 头）</span>";
+    out.textContent="连接失败 · "+e.message;
   }finally{btn.disabled=false;btn.textContent="连通性测试"}
 });
 $("#adminChangeKey").addEventListener("click",()=>{
@@ -2416,7 +2915,7 @@ $("#copySrcSeg").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   curCopySrc=b.dataset.s;
   [...e.currentTarget.children].forEach(x=>x.classList.toggle("active",x===b));
-  toast(curCopySrc==="auto"?"仅图片模式：未填文案按产品自动生成骨架，接后台 LLM 后按图重写":"客户提供模式：按已填文案合成");
+  toast(curCopySrc==="auto"?(usingBailian()?"将商品图发送至百炼识别并生成文案":"将自动生成文案"):"按已填文案合成");
   syncLanes();
 });
 function layoutLanes(){
@@ -2428,11 +2927,16 @@ function layoutLanes(){
   $("#nd-copyagent").style.top=y+"px";
   $("#nd-qcagent").style.top=y+"px";
   const g=$("#nd-genimg"),v=$("#nd-genvideo");
-  if(g)g.style.top=y+"px";if(v)v.style.top=(y+176)+"px";
+  y+=Math.max($("#nd-copyagent").offsetHeight,$("#nd-qcagent").offsetHeight)+64;
+  g.style.top=y+"px";v.style.top=(y+g.offsetHeight+32)+"px";
 }
 function syncLanes(){renderStyleCards();
-  $("#nd-copy").style.opacity=curCopySrc==="auto"?.35:"";
-  $("#nd-copyagent").style.opacity=curCopySrc==="manual"?.35:"";
+  const auto=curCopySrc==="auto";
+  $("#nd-copyagent").style.opacity=!auto&&!copyAgentOn ? .6 : "";
+  for(const btn of $("#copyAgentSeg").children){
+    btn.disabled=auto;
+    btn.classList.toggle("active",btn.dataset.s===((auto||copyAgentOn)?"on":"off"));
+  }
 }
 /* 仅图片模式：本地引擎生成骨架文案（云端 LLM 可重写） */
 function autoCopyFill(o){
@@ -2450,6 +2954,7 @@ function autoCopyFill(o){
 $("#copyAgentSeg").addEventListener("click",e=>{
   const b=e.target.closest("button");if(!b)return;
   copyAgentOn=b.dataset.s==="on";
+  syncLanes();
   [...e.currentTarget.children].forEach(x=>x.classList.toggle("active",x===b));
 });
 $("#qcAgentSeg").addEventListener("click",e=>{
@@ -2489,8 +2994,8 @@ function parseLlmJson(t){
   return i>=0&&j>i?JSON.parse(t.slice(i,j+1)):null;
 }
 /* 文案 Agent：直连 LLM（若配置）→ 后台代理 → 本地规则 */
-async function copyAgentRun(o){
-  if(apiCfg.llm){
+async function copyAgentRun(o,productImage,extras=[]){
+  if(directChat()){
     try{
       const text=await llmChat([{role:"user",content:JSON.stringify({task:curCopySrc==="auto"?"为产品图生成整套电商文案":"润色改写这套电商文案",title:o.title,points:o.points,promo:o.promo,crowd:o.crowd,scene:o.scene,platform:PLATFORMS[curPlat].name})}],
         agentSys("copy")+"\n可用技能清单：\n"+JSON.stringify(agentSkills("copy")));
@@ -2502,18 +3007,20 @@ async function copyAgentRun(o){
       return["直连 LLM 文案已生成（"+llmProtoOf()+" 规范 · "+apiCfg.llmModel+"）"];
     }catch(e){return["直连 LLM 失败："+e.message+" · 回退本地引擎"]}
   }
-  if(apiCfg.url){
+  if(agentAvailable()){
     try{
-      const r=await fetch(apiCfg.url.replace(/\/$/,"")+"/agent/copy",{method:"POST",
-        headers:apiCfg.key?{Authorization:"Bearer "+apiCfg.key,ContentType:"application/json"}:undefined,
-        body:JSON.stringify({system:agentSys("copy"),skills:agentSkills("copy"),auto:curCopySrc==="auto",title:o.title,points:o.points,promo:o.promo,crowd:o.crowd,scene:o.scene,platform:curPlat})});
-      if(r.ok){
-        const j=await r.json();
-        if(j.title)o.title=j.title;
-        if(Array.isArray(j.points)&&j.points.length)o.points=j.points.slice(0,5);
-        return["LLM 文案 Agent 已改写话术（经后台 /agent/copy）","预置提示词已注入（内容对外不可见）"];
-      }
-    }catch(e){}
+      const j=await postAgent("copy",{system:agentSys("copy"),skills:agentSkills("copy"),auto:curCopySrc==="auto",
+        title:o.title,points:o.points,promo:o.promo,crowd:o.crowd,scene:o.scene,spec:o.spec,
+        mode:curTpl==="reference"?"reference":"template",references:extras,
+        product_image:productImage,platform:curPlat});
+      if(j.title)o.title=j.title;
+      if(!o.spec&&j.spec)o.spec=j.spec;
+      if(Array.isArray(j.points)&&j.points.length)o.points=j.points.slice(0,5);
+      return[(j.model||"后端模型")+" 已生成文案"];
+    }catch(e){
+      if(usingBailian())throw new Error("文案生成失败 · "+e.message);
+      return["后端改写失败，保留当前文案 · "+e.message];
+    }
   }
   const sk=agentSkills("copy");
   if(sk.length)return[`已绑定技能：${sk.map(s=>s.name).join("、")}（内容对外不可见）`,
@@ -2529,14 +3036,17 @@ async function copyAgentRun(o){
 const BANNED=["最好","最佳","最优","第一","顶级","极致","绝对","国家级","世界级","全网最低","全网最","100%","永久","纯天然","零副作用","根治","秒杀全网"];
 function qcText(o){
   const issues=[];
-  const scan=(label,val,applyKey)=>{
+  const scan=(label,val,applyKey,index)=>{
     if(!val)return;
     for(const w of BANNED)if(val.includes(w))
       issues.push({type:"极限词",detail:`${label}含「${w}」（广告法禁用）`,
-        apply:oo=>{oo[applyKey]=oo[applyKey].split(w).join("")}});
+        apply:oo=>{
+          if(index===undefined)oo[applyKey]=oo[applyKey].replaceAll(w,"");
+          else oo[applyKey][index]=oo[applyKey][index].replaceAll(w,"");
+        }});
   };
   scan("主标题",o.title,"title");
-  o.points.forEach((p,i)=>scan(`卖点${i+1}`,p,"points"));
+  o.points.forEach((p,i)=>scan(`卖点${i+1}`,p,"points",i));
   scan("促销角标",o.promo,"promo");
   scan("满减",o.deal,"deal");
   if(o.points.length&&new Set(o.points).size!==o.points.length)
@@ -2554,18 +3064,16 @@ function qcText(o){
     issues.push({type:"文字错误",detail:"主标题过长，主图上仅显示两行",apply:null});
   return issues;
 }
-async function qcImage(prodC,mainC){
-  if(apiCfg.url){
+async function qcImage(prodC,mainC,source,brief,o){
+  if(curModel!=="local"&&agentAvailable()){
     try{
-      const r=await fetch(apiCfg.url.replace(/\/$/,"")+"/agent/review",{method:"POST",
-        body:JSON.stringify({system:agentSys("qc"),skills:agentSkills("qc"),product_image:prodC.src||prodC.toDataURL("image/png"),
-          generated_image:mainC.c?mainC.c.toDataURL("image/png"):mainC.toDataURL("image/png")})});
-      if(r.ok){
-        const j=await r.json();
-        if(j.pass===false)return(j.issues||[]).map(i=>i.detail||i.type).join("；")||"AI 审图判定不一致";
-        return null;
-      }
-    }catch(e){}
+      const j=await postAgent("review",{system:agentSys("qc"),skills:agentSkills("qc"),
+        brief,copy:{title:o.title,points:o.points,promo:o.promo},
+        product_image:source||prodC.src||prodC.toDataURL("image/png"),generated_image:visionImage(mainC.c||mainC)});
+      if(j.pass===false)return(j.issues||[]).map(i=>i.detail||i.type).join("；")||"AI 审图判定不一致";
+      if(j.pass&&!j.note)return null;
+      if(j.note)return j.note;
+    }catch(e){return "AI 审图未完成 · "+e.message}
   }
   const m=dominantHue(mainC.c||mainC),pr=dominantHue(prodC);
   let dh=Math.abs(m[0]-pr[0]);dh=Math.min(dh,360-dh);
@@ -2577,6 +3085,7 @@ function canvasState(){
   return{template:curTpl,platform:curPlat,mode:genMode,
     products:products.map(p=>p.name),
     title:$("#inTitle").value,points:$("#inPoints").value.split("\n").filter(Boolean).length,
+    sellingPoints:$("#inPoints").value.split("\n").filter(Boolean),scene:$("#inScene").value,crowd:$("#inCrowd").value,
     copyTab:copyTab==="all"?"共用":products[copyTab]?products[copyTab].name:""};
 }
 function localAgent(t){
@@ -2612,7 +3121,7 @@ async function chatSendMsg(){
   $("#chatInput").value="";
   addMsg("user",text);
   let handled=false;
-  if(apiCfg.llm){
+  if(directChat()){
     try{
       const rep=await llmChat([{role:"user",content:JSON.stringify({message:text,state:canvasState()})+"\n以 JSON 返回：{\"reply\":\"…\",\"actions\":[{\"tool\":\"…\"}]}"}],agentSys("chat"));
       const j=parseLlmJson(rep);
@@ -2621,17 +3130,18 @@ async function chatSendMsg(){
       handled=true;
     }catch(e){addChip("直连 LLM 失败："+e.message+" · 回退")}
   }
-  if(apiCfg.chat){
+  if(!handled&&agentAvailable()){
     try{
-      const r=await fetch(apiCfg.chat,{method:"POST",
-        body:JSON.stringify({system:agentSys("chat"),skills:agentSkills("chat"),message:text,state:canvasState()})});
-      if(r.ok){
-        const j=await r.json();
-        addMsg("bot",j.reply||"（后台无回复内容）");
-        (j.actions||[]).forEach(executeAction);
-        handled=true;
-      }
-    }catch(e){addChip("chat 调用失败，回退本地规则式")}
+      const j=await postAgent("chat",{system:agentSys("chat"),skills:agentSkills("chat"),message:text,state:canvasState()});
+      addMsg("bot",j.reply||"（后台无回复内容）");
+      (j.actions||[]).forEach(executeAction);
+      handled=true;
+    }catch(e){
+      if(usingBailian()){addChip("百炼对话失败 · "+e.message);return}
+      addChip("后端对话失败，改用本地规则 · "+e.message);
+    }
+  }else if(!handled&&backendHealth?.llm?.hasKey===false){
+    addChip("未配置对话模型，使用本地规则");
   }
   if(!handled){
     const local=localAgent(text);
@@ -2647,7 +3157,12 @@ function executeAction(a){
     case "set_title":$("#inTitle").value=a.args;commitCurrent();flashNode("copy");break;
     case "set_points":$("#inPoints").value=[].concat(a.args).join("\n");commitCurrent();flashNode("copy");break;
     case "lock_subject":if(products[curProduct]){$("#btnLock").click();flashNode("product")}else addChip("⚠ 无产品图可锁定");break;
-    case "generate":flashNode("engine");$("#btnGen").click();break;
+    case "generate":{
+      flashNode("engine");
+      const needsCopy=!$("#inTitle").value.trim()||!$("#inPoints").value.trim();
+      $(usingBailian()&&needsCopy?"#btnAutoPilot":"#btnGen").click();
+      break;
+    }
   }
 }
 $("#chatToggle").onclick=()=>$("#chatPanel").classList.toggle("open");
@@ -2675,7 +3190,7 @@ async function runCustomAgent(id){
   const model=$("#"+id+"-model").value;
   $("#"+id+"-p").textContent="运行中…";
   if(!inp){trace.textContent="没有输入：请把上游节点连线到左侧端口";$("#"+id+"-p").textContent="等待连线";return}
-  if(model!=="local"&&apiCfg.llm){
+  if(model!=="local"&&directChat()){
     try{
       const text=await llmChat([{role:"user",content:"提示词："+prompt+"\n输入："+JSON.stringify(inp)}],agentSys("custom"));
       customOut[id]=text;
@@ -2684,19 +3199,14 @@ async function runCustomAgent(id){
       return;
     }catch(e){trace.innerHTML=`<span class="bad">直连 LLM 失败：${e.message} · 回退后台</span>`}
   }
-  if(model!=="local"&&apiCfg.url){
+  if(model!=="local"&&agentAvailable()){
     try{
-      const r=await fetch(apiCfg.url.replace(/\/$/,"")+"/agent/run",{method:"POST",
-        body:JSON.stringify({system:agentSys("custom"),skills:agentSkills("custom"),model,prompt,input:inp})});
-      if(r.ok){
-        const j=await r.json();
-        customOut[id]=j.text||JSON.stringify(j);
-        trace.innerHTML=`<b>完成</b> · ${MODELS[model]||model}\n${String(customOut[id]).slice(0,300)}`;
-        $("#"+id+"-p").textContent="已完成";
-        return;
-      }
-      trace.innerHTML=`<span class="bad">后台 /agent/run 返回 HTTP ${r.status} · 回退占位输出</span>`;
-    }catch(e){trace.innerHTML=`<span class="bad">调用失败：${e.message} · 回退占位输出</span>`}
+      const j=await postAgent("run",{system:agentSys("custom"),skills:agentSkills("custom"),model,prompt,input:inp});
+      customOut[id]=j.text||JSON.stringify(j);
+      trace.textContent="完成 · "+(MODELS[model]||model)+"\n"+String(customOut[id]).slice(0,300);
+      $("#"+id+"-p").textContent="已完成";
+      return;
+    }catch(e){trace.textContent="调用失败 · "+e.message}
   }
   customOut[id]=`收到输入（${inp.type}）：${JSON.stringify(inp).slice(0,160)}\n本地占位输出——配置「模型接入」后由所选模型按提示词处理`;
   trace.textContent=customOut[id];
@@ -2763,14 +3273,18 @@ function demoStart(){
   step();demoTimer=setInterval(step,1800);
 }
 $("#btnDemo").onclick=()=>demoTimer?demoStop():demoStart();
-const _openStudio=openStudio;
-openStudio=function(){_openStudio();if(!demoRan){demoRan=true;setTimeout(demoStart,700)}};
+viewport.addEventListener("pointerdown",()=>{if(demoTimer)demoStop()},{capture:true});
 /* ================= 初始化 ================= */
-layoutLanes();renderStyleCards();
+$("#modelSelect").value=curModel;
+refreshBackend().then(()=>{
+  renderStyleCards();
+  if(location.hash==="#chips")$("#showChips").click();
+  else if(location.hash==="#studio")openStudio();
+});
+renderStyleCards();
 applyView();
 drawWires();
 if(location.hash==="#admin")openAdmin();
-else if(location.hash==="#studio")openStudio();
 
 </script>
 </body>

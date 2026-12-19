@@ -34,7 +34,7 @@ const fontPath = findCJKFont();
 if (fontPath) {
   try { GlobalFonts.registerFromPath(fontPath, "EcomCJK"); } catch (e) { console.error("font register failed:", e.message); }
 }
-const FONT = (fontPath ? "EcomCJK, " : "") + "sans-serif";
+const FONT = (fontPath ? "EcomCJK, " : "") + '"Microsoft YaHei", SimHei, "PingFang SC", sans-serif';
 
 /* ---------- 平台规格（与前端 PLATFORMS 注册表逐字同步） ---------- */
 const PLATFORMS={
@@ -196,19 +196,29 @@ function buildVars(o, bkg) {
 function renderTemplate(tpl, W, ctx, vars, img, noText) {
   let flowY = 0;
   function layer(L) {
+    if (noText && ["text", "chips", "pill", "checklist"].includes(L.type)) return;
     switch (L.type) {
-      case "text": case "chips": case "pill": case "checklist":
-        if (noText) break;
       case "rect": {
         ctx.fillStyle = resolveVars(L.fill, vars);
         rr(ctx, L.x * W, L.y * W, L.w * W, L.h * W, (L.radius || 0) * W); ctx.fill(); break;
       }
       case "circle": {
+        if (vars.bkg) break;
         ctx.fillStyle = resolveVars(L.fill, vars);
         ctx.beginPath(); ctx.arc(L.cx * W, L.cy * W, L.r * W, 0, 7); ctx.fill(); break;
       }
       case "grad": {
-        if (vars.bkg) { ctx.drawImage(vars.bkg, L.x * W, L.y * W, W, W); break; }
+        if (vars.bkg) {
+          ctx.drawImage(vars.bkg, L.x * W, L.y * W, W, W);
+          if (!noText) {
+            const shade = ctx.createLinearGradient(0, 0, 0, W * .44);
+            shade.addColorStop(0, "rgba(0,0,0,.48)");
+            shade.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = shade;
+            ctx.fillRect(0, 0, W, W * .44);
+          }
+          break;
+        }
         const g = ctx.createLinearGradient(L.x * W, L.y * W, L.x2 * W, L.y2 * W);
         g.addColorStop(0, resolveVars(L.from, vars));
         g.addColorStop(1, resolveVars(L.to, vars));
@@ -276,6 +286,7 @@ function renderMainById(id, img, o, W, noText, bkg) {
 
 /* ---------- AI 生图管线（Node 版 · OpenAI images 兼容 · AI 只出无字背景） ---------- */
 async function getAiBkg(o, W, ai) {
+  if (ai?.generateBackground) return ai.generateBackground(o, W);
   if (!ai || !ai.url) return null;
   try {
     const u0 = ai.url.replace(/\/+$/, "");
@@ -619,6 +630,7 @@ async function buildSuite(img, o, P, tpl, ai) {
   o = Object.assign({ points: [], promo: "", price: "", strike: "", deal: "", spec: "", trust: "", crowd: "", scene: "", productName: "" }, o);
   o.cols = [dominantHue(img), 0];
   const mains = [], details = [];
+  let background = null;
   if (tpl === "promo") {
     mains.push({ n: "红金热烈", c: promoMain(img, o, 0, P.main) });
     mains.push({ n: "紫金高级", c: promoMain(img, o, 1, P.main) });
@@ -626,9 +638,9 @@ async function buildSuite(img, o, P, tpl, ai) {
     details.push({ n: "优惠一览", c: promoDeal(o) });
   } else {
     const nt = !!P.noTextFirst;
-    const bkg = await getAiBkg(o, 1024, ai);
+    background = await getAiBkg(o, 1024, ai);
     mains.push({ n: "主图A", c: renderMainById("main-white", img, o, P.main, nt) });
-    mains.push({ n: "主图B", c: renderMainById("main-poster", img, o, P.main, nt, bkg) });
+    mains.push({ n: "主图B", c: renderMainById("main-poster", img, o, P.main, nt, background) });
     mains.push({ n: "主图C", c: renderMainById("main-split", img, o, P.main, nt) });
     if (P.white && P.white.req) {
       const nm = P.white.slot > 1 ? "白底图·第" + P.white.slot + "张" : "白底首图";
@@ -647,7 +659,7 @@ async function buildSuite(img, o, P, tpl, ai) {
   const pre = o.productName ? o.productName + " · " : "";
   mains.forEach((it, i) => it.n = pre + "主图" + (i + 1));
   details.forEach((it, i) => it.n = pre + "详情图" + (i + 1));
-  return { mains, details };
+  return { mains, details, background };
 }
 function stitchCanvases(list) {
   const W = list[0].width;

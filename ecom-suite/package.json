@@ -5,7 +5,8 @@
   "main": "server.mjs",
   "scripts": {
     "start": "node server.mjs",
-    "backend": "node backend.mjs"
+    "backend": "node backend.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@napi-rs/canvas": "^0.1.80"
